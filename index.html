@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(#f8d7da, #f4c2c2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Card */
+    .card {
+      background: #efd3d3;
+      width: 85%;
+      max-width: 650px;
+      padding: 60px 40px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      display: none;
+      position: relative;
+      z-index: 5;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      color: #b11226;
+      margin: 0;
+    }
+
+    h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 50px;
+      color: #b11226;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #b11226;
+      font-size: 22px;
+      line-height: 1.7;
+      margin: 10px 0;
+    }
+
+    .signature {
+      margin-top: 40px;
+      font-weight: 600;
+    }
+
+    /* Button */
+    .open-btn {
+      padding: 18px 40px;
+      font-size: 22px;
+      border-radius: 40px;
+      border: none;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      z-index: 5;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.07);
+    }
+
+    /* typing effect */
+    .typing {
+      border-right: 2px solid #b11226;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    /* heart balloons */
+    .balloon {
+      position: absolute;
+      font-size: 26px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(110vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    /* sparkles */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* final message */
+    .final {
+      position: absolute;
+      font-size: 70px;
+      color: #e63946;
+      font-family: 'Great Vibes', cursive;
+      display: none;
+      animation: zoomIn 2s ease forwards;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<button class="open-btn" onclick="openCard()">Open Me ❤️</button>
+
+<div class="card" id="card">
+  <h1>Happy Valentine’s Day</h1>
+  <h2 id="name">My Love</h2>
+
+  <p class="typing" id="line1"></p>
+
+  <p id="line2">
+    You are the sweetest soul I've ever known. Cheers to our 2nd Valentine's Day together, and here's to forevermore ahead!!! 🎉❤️
+  </p>
+
+  <p class="signature">With love always, your girl</p>
+</div>
+
+<div class="final" id="finalMessage">I love you ❤️</div>
+
+<!-- Copyright-free romantic instrumental -->
+<audio id="music" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-11786.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openCard() {
+  document.querySelector(".open-btn").style.display = "none";
+  document.getElementById("card").style.display = "block";
+
+  const music = document.getElementById("music");
+  music.volume = 0.7;
+  music.play();
+
+  typeMessage();
+  startBalloons();
+  startSparkles();
+
+  setTimeout(showFinalMessage, 9000);
+}
+
+/* typing love line */
+function typeMessage() {
+  const text = "To the one who holds the key to my heart 🔑❤️, my rock, my safe place 🫂, my home, my soulmate 🤍, my other half, my forever person 👫, I love you with every ounce of love that my heart holds 💘.";
+  let i = 0;
+  const speed = 40;
+
+  function typing() {
+    if (i < text.length) {
+      document.getElementById("line1").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+/* floating heart balloons */
+function startBalloons() {
+  const hearts = ["❤️","💗","💖","💕"];
+  setInterval(() => {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.fontSize = (20 + Math.random()*25) + "px";
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 8000);
+  }, 400);
+}
+
+/* sparkles */
+function startSparkles() {
+  for(let i=0;i<40;i++){
+    const s = document.createElement("div");
+    s.className="sparkle";
+    s.style.top=Math.random()*100+"vh";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(s);
+  }
+}
+
+/* final big love message */
+function showFinalMessage() {
+  document.getElementById("finalMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
